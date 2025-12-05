@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/estilos.css">
+    <title>Turnos Papi Fútbol - Sistema de Reservas</title>
+</head>
+<body>
+    <header>
+        <h1>⚽ Turnera - Cancha de Fútbol</h1>
+        <p class="subtitulo">Sistema de gestión de reservas</p>
+    </header>
+    
+    <div class="contenedor-principal">
+        
+        <div class="seccion-reserva">
+            <h2>Reservar Turno</h2>
+            <form id="formularioReserva">
+                <div class="form-group">
+                    <label for="nombreCompleto">Nombre Completo:</label>
+                    <input 
+                        type="text" 
+                        id="nombreCompleto" 
+                        placeholder="Juan Pérez" 
+                        required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefono">Teléfono:</label>
+                    <input 
+                        type="tel" 
+                        id="telefono" 
+                        placeholder="1134567890" 
+                        maxlength="10"
+                        required>
+                    <small>10 dígitos sin espacios ni guiones</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        placeholder="ejemplo@mail.com" 
+                        required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="canchaSeleccionada">Cancha:</label>
+                    <select id="canchaSeleccionada" required>
+                        <option value="">Seleccioná una cancha</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="horarioSeleccionado">Horario:</label>
+                    <select id="horarioSeleccionado" disabled required>
+                        <option value="">Seleccioná un horario</option>
+                    </select>
+                    <small>Primero elegí una cancha</small>
+                </div>
+                
+                <button type="submit" class="btn-reservar">Confirmar Reserva</button>
+            </form>
+        </div>
+
+        <div class="seccion-acciones">
+            <button id="btnVaciarAgenda" class="btn-vaciar">Vaciar Agenda Completa</button>
+        </div>
+
+        <div class="seccion-horarios">
+            <h2>Estado de Reservas</h2>
+            <div id="contenedorHorarios"></div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Sistema de Reservas - Papi Fútbol © 2024</p>
+    </footer>
+
+    <!-- SweetAlert2 - Librería externa para mensajes -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Scripts del proyecto -->
+    <script src="./js/utils.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>
